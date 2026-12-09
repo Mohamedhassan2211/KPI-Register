@@ -124,6 +124,25 @@ ul.unlinked li{break-inside:avoid;padding:6px 0;font-size:14px;display:flex;gap:
 .scrollx{overflow-x:auto}
 td.kidc{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap}
 @media (prefers-color-scheme: dark){td.kidc{color:#8fb0e8}}
+/* ---- Planned improvements ---- */
+.imp-note{font-size:13px;color:var(--text-2);background:var(--chip);border-radius:8px;padding:9px 12px;margin:0 0 16px}
+.imps{display:grid;gap:12px}
+.imp{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:16px 18px}
+@media (prefers-color-scheme: dark){.imp{border-left-color:#8fb0e8}}
+.imp-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.imp-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.imp-head h3{margin:0;font-size:16px;font-weight:650}
+.imp-body{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+.imp-k{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:4px;font-weight:600}
+.imp-col p{margin:0;font-size:14px}
+.imp .nw{white-space:nowrap}
+.imp-col ul{margin:0;padding-left:18px;font-size:14px}
+.imp-col li+li{margin-top:4px}
+.imp-col.act .imp-k{color:var(--series-1)}
+.imp-ids{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.imp-ids .kchip{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12px;font-weight:600;background:var(--chip);color:var(--text-2);padding:2px 8px;border-radius:5px}
+@media (max-width:860px){.imp-body{grid-template-columns:1fr}}
+@media print{.imp{break-inside:avoid}}
 footer{color:var(--text-3);font-size:12.5px;padding:0 0 40px}
 .empty{display:none;color:var(--text-2);padding:16px 2px}
 @media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.charts,.kgrid{grid-template-columns:1fr}.crow{grid-template-columns:140px 1fr}ul.unlinked{columns:1}section{padding:22px 18px}}
@@ -152,7 +171,7 @@ footer{color:var(--text-3);font-size:12.5px;padding:0 0 40px}
   </div>
 </header>
 <nav class="toc"><div class="wrap">
-  <a href="#overview">Overview</a><a href="#history">Revision history</a><a href="#changes">Key changes</a><a href="#coverage">Coverage</a><a href="#new">New KPIs by policy</a><a href="#open">Open items</a><a href="#unlinked">Policies without KPIs</a><a href="#rev1">Rev. 1 KPIs</a>
+  <a href="#overview">Overview</a><a href="#history">Revision history</a><a href="#changes">Key changes</a><a href="#coverage">Coverage</a><a href="#new">New KPIs by policy</a><a href="#open">Open items</a><a href="#improvements">Improvements</a><a href="#unlinked">Policies without KPIs</a><a href="#rev1">Rev. 1 KPIs</a>
 </div></nav>
 <main><div class="wrap">
 
@@ -1439,6 +1458,77 @@ footer{color:var(--text-3);font-size:12.5px;padding:0 0 40px}
       <p>KPI-01 to KPI-11 have an empty <i>Source document / section</i> column. They could be linked to the Information Security Strategy and Roadmap (7-II-710) or another source so the column is complete.</p></div>
     <div class="issue"><h3>7. Typo in the Revision History header</h3>
       <p>The column header reads “Reviewd By”; it should be “Reviewed By”.</p></div>
+  </div>
+</section>
+
+<section id="improvements">
+  <h2>Planned improvements to the KPI register</h2>
+  <p class="lede">The register is well structured, clear and consistent. The points below make it hard to apply in practice, and are the improvements we plan to make.</p>
+  <p class="imp-note">KPI numbers in this section follow the Rev. 3 register, so some differ from the Rev. 2 numbers used elsewhere on this page.</p>
+  <div class="imps">
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">1</span><h3>Targets are too idealistic</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>27 KPIs have a target of 100% and 16 have a target of zero, which is about 60% of the register.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Set the target at 95% for coverage and compliance KPIs. Keep 100% only for mandatory obligations, such as incident notification (<span class="nw">KPI-21</span>).</li><li>For violation KPIs (<span class="nw">KPI-12</span>, <span class="nw">KPI-27</span>, <span class="nw">KPI-28</span>, <span class="nw">KPI-39</span>), a zero target may discourage people from reporting violations. Set an upper limit instead, or a target of a falling count over time.</li></ul></div>
+      </div><div class="imp-ids"><span class="kchip">KPI-21</span><span class="kchip">KPI-12</span><span class="kchip">KPI-27</span><span class="kchip">KPI-28</span><span class="kchip">KPI-39</span></div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">2</span><h3>Too many KPIs</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>70 KPIs is a lot for a department that is only 60% staffed (<span class="nw">KPI-01</span>).</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Split the register into an executive set of 15–25 KPIs for senior management and an operational set for internal follow-up.</li></ul></div>
+      </div><div class="imp-ids"><span class="kchip">KPI-01</span></div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">3</span><h3>Heavy load on one owner</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>Under the current owner allocation, the <span class="nw">IR-BC-SA</span> Unit Lead owns 35 KPIs, 21 of them reported monthly. The patching, certificate, key and application KPIs (<span class="nw">KPI-40</span> to <span class="nw">KPI-43</span>, <span class="nw">KPI-59</span>, <span class="nw">KPI-60</span>, <span class="nw">KPI-62</span>, <span class="nw">KPI-63</span>) are usually carried out by IT.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Add an IT data provider to each of these KPIs, with cybersecurity remaining the monitoring party.</li></ul></div>
+      </div><div class="imp-ids"><span class="kchip">KPI-40</span><span class="kchip">KPI-41</span><span class="kchip">KPI-42</span><span class="kchip">KPI-43</span><span class="kchip">KPI-59</span><span class="kchip">KPI-60</span><span class="kchip">KPI-62</span><span class="kchip">KPI-63</span></div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">4</span><h3>Data sources assume tools that may not exist</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>Some data sources assume tools such as DLP, CASB, PAM, NAC, SCA and MDM are in place.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Confirm that each of these tools is actually in place at ENPPI. If a tool is missing, the KPI that depends on it can't be measured.</li></ul></div>
+      </div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">5</span><h3>Timeframe is not defined</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>“Year 1” is not tied to an actual year. KPIs that span several years (e.g. Year 1-3) have one target and no annual interim targets.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Link Year 1, 2 and 3 to calendar years, and set annual interim targets for multi-year KPIs.</li></ul></div>
+      </div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">6</span><h3>AI KPIs</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>There are 7 AI KPIs. One of them, <span class="nw">KPI-66</span> (safety cases), is an advanced concept that is hard to apply at this stage.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Move <span class="nw">KPI-66</span> to Year 3, or merge it with <span class="nw">KPI-65</span>.</li></ul></div>
+      </div><div class="imp-ids"><span class="kchip">KPI-65</span><span class="kchip">KPI-66</span></div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">7</span><h3>Values are estimates</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>All Baseline and Current values in the register are estimates.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Replace them with actual values after the first measurement cycle.</li></ul></div>
+      </div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">8</span><h3>Core KPIs are missing</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>The register has no KPI for multi-factor authentication (MFA) or for reviewing privileged access.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Add a KPI for MFA coverage of remote access and privileged accounts.</li><li>Add a KPI for privileged account access reviews.</li></ul></div>
+      </div>
+    </article>
+    <article class="imp">
+      <div class="imp-head"><span class="imp-n">9</span><h3>Revision History is incomplete</h3></div>
+      <div class="imp-body">
+        <div class="imp-col"><span class="imp-k">Finding</span><p>The Prepared By and Reviewed By fields for Rev. 3 are still empty.</p></div>
+        <div class="imp-col act"><span class="imp-k">Improvement</span><ul><li>Fill in both fields before the register is issued.</li></ul></div>
+      </div>
+    </article>
   </div>
 </section>
 
