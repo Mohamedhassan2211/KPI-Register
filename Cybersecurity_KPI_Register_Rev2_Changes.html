@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersecurity KPI Register — Rev. 2 Change Summary</title>
+<style>
+:root{
+  --navy:#1F3864; --navy-2:#2b4a80;
+  --surface:#ffffff; --page:#f4f6fa; --line:#e3e7ef; --line-2:#d3d9e4;
+  --text:#191919; --text-2:#5b6472; --text-3:#8a93a1;
+  --series-1:#257de0; --series-2:#f47230;
+  --chip:#eef2f8; --chip-src:#fdf0e8; --chip-src-text:#9a4413;
+  --warn-bg:#fff8e6; --warn-line:#f2d48a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --surface:#1f2329; --page:#15181d; --line:#2e343d; --line-2:#3a414c;
+    --text:#efefef; --text-2:#a9b1bd; --text-3:#7d8693;
+    --series-1:#338ced; --series-2:#e76624;
+    --chip:#2a3038; --chip-src:#3a2a20; --chip-src-text:#f3b28d;
+    --warn-bg:#2d2817; --warn-line:#6b5a25;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{background:var(--navy);color:#fff;padding:40px 0 34px}
+header.top .eyebrow{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+header.top h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:650;letter-spacing:-.01em}
+header.top .sub{font-size:17px;opacity:.9;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:13.5px;opacity:.88}
+.meta b{font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav.toc a{color:var(--text-2);text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover{background:var(--chip);color:var(--text)}
+main{padding:28px 0 60px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 30px;margin:0 0 22px;scroll-margin-top:64px}
+h2{font-size:21px;margin:0 0 6px;font-weight:650;letter-spacing:-.005em}
+h2 + .lede{margin-top:0}
+.lede{color:var(--text-2);margin:0 0 20px;max-width:780px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface)}
+.tile .big{font-size:34px;font-weight:650;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .big .from{color:var(--text-3);font-weight:500}
+.tile .lbl{color:var(--text-2);font-size:13.5px;margin-top:6px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);font-weight:600;background:var(--chip)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:rgba(244,114,48,.07)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--chip-src);color:var(--chip-src-text)}
+ol.changes{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:12px}
+ol.changes li{counter-increment:c;position:relative;padding:14px 16px 14px 54px;border:1px solid var(--line);border-radius:10px}
+ol.changes li::before{content:counter(c);position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+ol.changes b{font-weight:600}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+figure.chart{margin:0}
+figure.chart figcaption{font-weight:600;font-size:15px;margin-bottom:8px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--text-2);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.s1,.seg.s1{background:var(--series-1)}
+.sw.s2,.seg.s2{background:var(--series-2)}
+.crow{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:6px 0;outline:none}
+.crow:focus-visible .clabel{text-decoration:underline}
+.clabel{font-size:13px;color:var(--text);line-height:1.3}
+.ctrack{position:relative;padding-right:34px}
+.cbar{display:flex;align-items:center;gap:2px;height:20px}
+.seg{display:block;height:20px;min-width:3px;cursor:default}
+.seg.end{border-radius:0 4px 4px 0}
+.cval{font-size:13px;font-weight:600;margin-left:8px;font-variant-numeric:tabular-nums;color:var(--text)}
+.tview{margin-top:10px;font-size:13px}
+.tview summary{cursor:pointer;color:var(--text-2)}
+table.mini th,table.mini td{padding:6px 8px;font-size:13px}
+table.mini .totrow td{border-bottom:none;font-weight:600}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--text);color:var(--surface);font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .08s}
+#tip b{font-weight:650}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.toolbar input{flex:1;min-width:240px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--text)}
+.toolbar input:focus{outline:2px solid var(--series-1);outline-offset:-1px}
+.btn{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer}
+.btn:hover{background:var(--chip)}
+.count{font-size:13px;color:var(--text-2)}
+details.pol{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--surface)}
+details.pol > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px}
+details.pol > summary::-webkit-details-marker{display:none}
+details.pol > summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--text-3);border-bottom:2px solid var(--text-3);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+details.pol[open] > summary::before{transform:rotate(45deg)}
+details.pol[open] > summary{border-bottom:1px solid var(--line)}
+.pcode{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;background:var(--chip);padding:2px 8px;border-radius:5px;white-space:nowrap}
+.pname{font-weight:600;flex:1}
+.pcount{font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.pids{font-size:12.5px;color:var(--text-3);padding:10px 16px 0}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 16px}
+.kpi{border:1px solid var(--line);border-radius:9px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.khead{display:flex;gap:10px;align-items:baseline}
+.kid{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap}
+@media (prefers-color-scheme: dark){.kid{color:#8fb0e8}}
+.kpi h4{margin:0;font-size:15px;font-weight:600;line-height:1.35}
+.purpose{margin:0;color:var(--text);font-size:14px}
+.formula{margin:0;font-size:13px;color:var(--text-2)}
+.formula span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:2px}
+.kfoot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.vals{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;border-top:1px dashed var(--line-2);padding-top:10px}
+.vals small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)}
+.vals b{font-size:16px;font-variant-numeric:tabular-nums;font-weight:650}
+.vals .tgt b{color:var(--text)}
+.vals .dir{font-size:12px;color:var(--text-3);margin-left:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:5px;background:var(--chip);color:var(--text-2)}
+.tag.src{background:var(--chip-src);color:var(--chip-src-text);font-weight:600}
+.issues{display:grid;gap:12px}
+.issue{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:10px;padding:14px 16px}
+.issue h3{font-size:15px;margin:0 0 4px;font-weight:650}
+.issue p{margin:0;font-size:14px;color:var(--text)}
+.issue .ids{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--text-2);margin-top:6px}
+ul.unlinked{columns:2;column-gap:28px;padding:0;margin:0;list-style:none}
+ul.unlinked li{break-inside:avoid;padding:6px 0;font-size:14px;display:flex;gap:10px;align-items:baseline}
+.scrollx{overflow-x:auto}
+td.kidc{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+@media (prefers-color-scheme: dark){td.kidc{color:#8fb0e8}}
+footer{color:var(--text-3);font-size:12.5px;padding:0 0 40px}
+.empty{display:none;color:var(--text-2);padding:16px 2px}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.charts,.kgrid{grid-template-columns:1fr}.crow{grid-template-columns:140px 1fr}ul.unlinked{columns:1}section{padding:22px 18px}}
+@media print{
+  body{background:#fff}
+  nav.toc,.toolbar,.tview summary,#tip{display:none!important}
+  section{break-inside:auto;border:none;padding:10px 0}
+  header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .seg,.sw,ol.changes li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kpi,.issue{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">ENPPI · Cybersecurity KPI Register</p>
+    <h1>What changed in Rev. 2</h1>
+    <p class="sub">Change summary from Rev. 1 (initial issue) to Rev. 2 (ISMS KPIs added)</p>
+    <div class="meta">
+      <span>Rev. 2 date: <b>30 Nov 2026</b></span>
+      <span>Prepared by: <b>Omar Elsehity</b></span>
+      <span>Reviewed by: <b>Ahmed Abdel-Baki</b></span>
+      <span>Source file: <b>Cybersecurity_KPI_Register.xlsx</b></span>
+    </div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#overview">Overview</a><a href="#history">Revision history</a><a href="#changes">Key changes</a><a href="#coverage">Coverage</a><a href="#new">New KPIs by policy</a><a href="#open">Open items</a><a href="#unlinked">Policies without KPIs</a><a href="#rev1">Rev. 1 KPIs</a>
+</div></nav>
+<main><div class="wrap">
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p class="lede">Rev. 2 adds KPIs drawn from ENPPI's ISMS policy set, so each policy now has measurable indicators linked to the section it comes from. The 11 KPIs from Rev. 1 stay in the register.</p>
+  <div class="tiles">
+    <div class="tile"><div class="big"><span class="from">11 →</span> 70</div><div class="lbl">KPIs in the register</div></div>
+    <div class="tile"><div class="big">+59</div><div class="lbl">KPIs added in Rev. 2 (KPI-12 → KPI-69, including KPI-20B)</div></div>
+    <div class="tile"><div class="big">29</div><div class="lbl">Policy documents now linked to at least one KPI</div></div>
+    <div class="tile"><div class="big">59</div><div class="lbl">New KPIs still missing owner, data source, frequency and timeframe</div></div>
+  </div>
+</section>
+
+<section id="history">
+  <h2>Revision history</h2>
+  <p class="lede">As recorded on the workbook's <i>Revision History</i> sheet.</p>
+  <div class="scrollx"><table>
+    <thead><tr><th>Rev.</th><th>Date</th><th>Description</th><th>Prepared by</th><th>Reviewed by</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>7 Jul 2026</td><td>Initial issue of Cybersecurity KPI Register</td><td>Omar Elsehity</td><td>Gehad Shams</td></tr>
+      <tr class="hl"><td><b>2</b></td><td><b>30 Nov 2026</b></td><td><b>Added ISMS KPIs</b> <span class="pill">This summary</span></td><td>Omar Elsehity</td><td>Ahmed Abdel-Baki</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="changes">
+  <h2>Key changes</h2>
+  <p class="lede">What is different between Rev. 1 and Rev. 2 of the <i>KPI Register</i> sheet.</p>
+  <ol class="changes">
+    <li><b>59 new KPIs added</b>, numbered KPI-12 to KPI-69, plus <b>KPI-20B</b> (an extra incident-notification KPI inserted after KPI-20). The register grows from 11 to 70 KPIs.</li>
+    <li><b>Each new KPI is traced to a policy.</b> The <i>Source document / section</i> column names the policy and clause the KPI comes from (for example <span class="pcode">7-II-724 § 8.0</span> Patch Management Policy). 29 policy documents are now covered. The AI Governance Policy (7-II-742) has the most, with 7 KPIs.</li>
+    <li><b>Same strategic framework.</b> The new KPIs use the four strategic objectives and the existing cybersecurity initiatives from Rev. 1. No new objective or initiative was introduced. Most additions (32) fall under <i>Prevent and detect cyber threats</i>.</li>
+    <li><b>Baseline, target and current estimates are filled in for every new KPI.</b> 38 are percentages, 19 are counts and 2 are measured in days. Some targets use ≤ / ≥ thresholds (KPI-16, KPI-60, KPI-66, KPI-68).</li>
+    <li><b>Ownership details are not set yet.</b> For all 59 new KPIs, <i>Data Source</i>, <i>Owner</i>, <i>Reporting Frequency</i> and <i>Timeframe</i> are blank. In Rev. 1 KPIs these are all filled in. See <a href="#open">Open items</a>.</li>
+  </ol>
+</section>
+
+<section id="coverage">
+  <h2>Coverage</h2>
+  <p class="lede">How Rev. 2 spreads across the strategic objectives and initiatives. Hover a bar for the split.</p>
+  <div class="charts">
+    
+  <figure class="chart" id="c-obj">
+    <figcaption>KPIs by strategic objective</figcaption>
+    <div class="legend"><span><i class="sw s1"></i>Rev. 1 (original)</span><span><i class="sw s2"></i>Added in Rev. 2</span></div>
+    
+      <div class="crow" tabindex="0" aria-label="Protect ENPPI&#x27;s information and technology assets: 2 from Rev. 1, 33 added in Rev. 2, 35 total">
+        <div class="clabel">Protect ENPPI&#x27;s information and technology assets</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:5.714%" data-tip="Protect ENPPI&#x27;s information and technology assets|Rev. 1 (original)|2"></span><span class="seg s2 end" style="width:94.286%" data-tip="Protect ENPPI&#x27;s information and technology assets|Added in Rev. 2|33"></span><span class="cval">35</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Comply with Cybersecurity regulations &amp; requirements: 3 from Rev. 1, 15 added in Rev. 2, 18 total">
+        <div class="clabel">Comply with Cybersecurity regulations &amp; requirements</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:8.571%" data-tip="Comply with Cybersecurity regulations &amp; requirements|Rev. 1 (original)|3"></span><span class="seg s2 end" style="width:42.857%" data-tip="Comply with Cybersecurity regulations &amp; requirements|Added in Rev. 2|15"></span><span class="cval">18</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Promote responsible cybersecurity behavior and best practices: 2 from Rev. 1, 8 added in Rev. 2, 10 total">
+        <div class="clabel">Promote responsible cybersecurity behavior and best practices</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:5.714%" data-tip="Promote responsible cybersecurity behavior and best practices|Rev. 1 (original)|2"></span><span class="seg s2 end" style="width:22.857%" data-tip="Promote responsible cybersecurity behavior and best practices|Added in Rev. 2|8"></span><span class="cval">10</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Support ENPPI&#x27;s business strategy: 4 from Rev. 1, 3 added in Rev. 2, 7 total">
+        <div class="clabel">Support ENPPI&#x27;s business strategy</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:11.429%" data-tip="Support ENPPI&#x27;s business strategy|Rev. 1 (original)|4"></span><span class="seg s2 end" style="width:8.571%" data-tip="Support ENPPI&#x27;s business strategy|Added in Rev. 2|3"></span><span class="cval">7</span></div></div>
+      </div>
+    <details class="tview"><summary>Show as table</summary>
+      <table class="mini"><thead><tr><th></th><th class="num">Rev. 1</th><th class="num">Added in Rev. 2</th><th class="num">Total</th></tr></thead>
+      <tbody><tr><td>Protect ENPPI&#x27;s information and technology assets</td><td class="num">2</td><td class="num">33</td><td class="num"><b>35</b></td></tr><tr><td>Comply with Cybersecurity regulations &amp; requirements</td><td class="num">3</td><td class="num">15</td><td class="num"><b>18</b></td></tr><tr><td>Promote responsible cybersecurity behavior and best practices</td><td class="num">2</td><td class="num">8</td><td class="num"><b>10</b></td></tr><tr><td>Support ENPPI&#x27;s business strategy</td><td class="num">4</td><td class="num">3</td><td class="num"><b>7</b></td></tr><tr class="totrow"><td>Total</td><td class="num">11</td><td class="num">59</td><td class="num"><b>70</b></td></tr></tbody></table>
+    </details>
+  </figure>
+    
+  <figure class="chart" id="c-ini">
+    <figcaption>KPIs by cybersecurity initiative</figcaption>
+    <div class="legend"><span><i class="sw s1"></i>Rev. 1 (original)</span><span><i class="sw s2"></i>Added in Rev. 2</span></div>
+    
+      <div class="crow" tabindex="0" aria-label="Prevent and detect cyber threats: 3 from Rev. 1, 32 added in Rev. 2, 35 total">
+        <div class="clabel">Prevent and detect cyber threats</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:8.571%" data-tip="Prevent and detect cyber threats|Rev. 1 (original)|3"></span><span class="seg s2 end" style="width:91.429%" data-tip="Prevent and detect cyber threats|Added in Rev. 2|32"></span><span class="cval">35</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Governance and risk management: 2 from Rev. 1, 11 added in Rev. 2, 13 total">
+        <div class="clabel">Governance and risk management</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:5.714%" data-tip="Governance and risk management|Rev. 1 (original)|2"></span><span class="seg s2 end" style="width:31.429%" data-tip="Governance and risk management|Added in Rev. 2|11"></span><span class="cval">13</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Cybersecurity training &amp; Awareness program: 2 from Rev. 1, 8 added in Rev. 2, 10 total">
+        <div class="clabel">Cybersecurity training &amp; Awareness program</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:5.714%" data-tip="Cybersecurity training &amp; Awareness program|Rev. 1 (original)|2"></span><span class="seg s2 end" style="width:22.857%" data-tip="Cybersecurity training &amp; Awareness program|Added in Rev. 2|8"></span><span class="cval">10</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Compliance and Assurance: 2 from Rev. 1, 8 added in Rev. 2, 10 total">
+        <div class="clabel">Compliance and Assurance</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1" style="width:5.714%" data-tip="Compliance and Assurance|Rev. 1 (original)|2"></span><span class="seg s2 end" style="width:22.857%" data-tip="Compliance and Assurance|Added in Rev. 2|8"></span><span class="cval">10</span></div></div>
+      </div>
+      <div class="crow" tabindex="0" aria-label="Build cybersecurity workforce capabilities: 2 from Rev. 1, 0 added in Rev. 2, 2 total">
+        <div class="clabel">Build cybersecurity workforce capabilities</div>
+        <div class="ctrack"><div class="cbar"><span class="seg s1 end" style="width:5.714%" data-tip="Build cybersecurity workforce capabilities|Rev. 1 (original)|2"></span><span class="cval">2</span></div></div>
+      </div>
+    <details class="tview"><summary>Show as table</summary>
+      <table class="mini"><thead><tr><th></th><th class="num">Rev. 1</th><th class="num">Added in Rev. 2</th><th class="num">Total</th></tr></thead>
+      <tbody><tr><td>Prevent and detect cyber threats</td><td class="num">3</td><td class="num">32</td><td class="num"><b>35</b></td></tr><tr><td>Governance and risk management</td><td class="num">2</td><td class="num">11</td><td class="num"><b>13</b></td></tr><tr><td>Cybersecurity training &amp; Awareness program</td><td class="num">2</td><td class="num">8</td><td class="num"><b>10</b></td></tr><tr><td>Compliance and Assurance</td><td class="num">2</td><td class="num">8</td><td class="num"><b>10</b></td></tr><tr><td>Build cybersecurity workforce capabilities</td><td class="num">2</td><td class="num">0</td><td class="num"><b>2</b></td></tr><tr class="totrow"><td>Total</td><td class="num">11</td><td class="num">59</td><td class="num"><b>70</b></td></tr></tbody></table>
+    </details>
+  </figure>
+  </div>
+</section>
+
+<section id="new">
+  <h2>New KPIs by policy document</h2>
+  <p class="lede">All 59 KPIs added in Rev. 2, grouped by the policy they are derived from. Values are the register's estimates.</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search KPIs — e.g. patch, AI, incident, 7-II-725" aria-label="Search KPIs">
+    <button class="btn" id="expand" type="button">Expand all</button>
+    <button class="btn" id="collapse" type="button">Collapse all</button>
+    <span class="count" id="cnt"></span>
+  </div>
+  
+    <details class="pol" data-code="7-II-701">
+      <summary><span class="pcode">7-II-701</span><span class="pname">Corporate E-mail Service Acceptable Use Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-12</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-12 violations toward email acceptable usage policy track misuse of corporate email to identify where personnel need further guidance. count of confirmed policy violations during the reporting period. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-701 § 10.0 corporate e-mail service acceptable use policy">
+        <div class="khead">
+          <span class="kid">KPI-12</span>
+          <h4>Violations toward email acceptable usage policy</h4>
+        </div>
+        <p class="purpose">Track misuse of corporate email to identify where personnel need further guidance.</p>
+        <p class="formula"><span>How it's measured</span>Count of confirmed policy violations during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>8</b></div>
+            <div><small>Current</small><b>4</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-701 § 10.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-702">
+      <summary><span class="pcode">7-II-702</span><span class="pname">Password Use Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-13</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-13 non-compliant passwords identify gaps in password policy compliance for corrective action. count of passwords identified as non-compliant through approved compliance checks during the reporting period. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-702 § 7.0 password use policy">
+        <div class="khead">
+          <span class="kid">KPI-13</span>
+          <h4>Non-compliant passwords</h4>
+        </div>
+        <p class="purpose">Identify gaps in password policy compliance for corrective action.</p>
+        <p class="formula"><span>How it's measured</span>Count of passwords identified as non-compliant through approved compliance checks during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>25</b></div>
+            <div><small>Current</small><b>10</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-702 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-703">
+      <summary><span class="pcode">7-II-703</span><span class="pname">Asset Management Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-14, KPI-15</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-14 active assets without an assigned owner identify active assets without a person accountable for their protection. count of active assets missing an assigned owner at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-703 § 7.0 asset management policy">
+        <div class="khead">
+          <span class="kid">KPI-14</span>
+          <h4>Active assets without an assigned owner</h4>
+        </div>
+        <p class="purpose">Identify active assets without a person accountable for their protection.</p>
+        <p class="formula"><span>How it's measured</span>Count of active assets missing an assigned owner at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>30</b></div>
+            <div><small>Current</small><b>12</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-703 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-15 asset records overdue for review identify asset records that may be out of date because their review is overdue. count of asset records past their required review date at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-703 § 7.0 asset management policy">
+        <div class="khead">
+          <span class="kid">KPI-15</span>
+          <h4>Asset records overdue for review</h4>
+        </div>
+        <p class="purpose">Identify asset records that may be out of date because their review is overdue.</p>
+        <p class="formula"><span>How it's measured</span>Count of asset records past their required review date at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>40</b></div>
+            <div><small>Current</small><b>15</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-703 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-704">
+      <summary><span class="pcode">7-II-704</span><span class="pname">Remote Access Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-16, KPI-17</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-16 remote access exceptions monitor reliance on remote access exceptions and the associated risk. (remote access requests granted an exception ÷ all approved remote access requests in the period) × 100. protect enppi&#x27;s information and technology assets governance and risk management 7-ii-704 § 8.0 remote access policy">
+        <div class="khead">
+          <span class="kid">KPI-16</span>
+          <h4>Remote access exceptions</h4>
+        </div>
+        <p class="purpose">Monitor reliance on remote access exceptions and the associated risk.</p>
+        <p class="formula"><span>How it's measured</span>(Remote access requests granted an exception ÷ all approved remote access requests in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>12%</b></div>
+            <div><small>Current</small><b>8%</b></div>
+            <div class="tgt"><small>Target</small><b>≤5%</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-704 § 8.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-17 sessions with overdue access detect remote access sessions that outlast their authorized access window. count of remote access sessions that exceeded their authorized expiry during the reporting period. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-704 § 8.0 remote access policy">
+        <div class="khead">
+          <span class="kid">KPI-17</span>
+          <h4>Sessions with overdue access</h4>
+        </div>
+        <p class="purpose">Detect remote access sessions that outlast their authorized access window.</p>
+        <p class="formula"><span>How it's measured</span>Count of remote access sessions that exceeded their authorized expiry during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>10</b></div>
+            <div><small>Current</small><b>3</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-704 § 8.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-705">
+      <summary><span class="pcode">7-II-705</span><span class="pname">Data Sanitization and Disposal Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-18</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-18 in-scope information assets disposed of track completion of information asset disposal against the planned workload. count of in-scope assets disposed of during the period. the example target assumes 25 assets due for disposal. protect enppi&#x27;s information and technology assets compliance and assurance 7-ii-705 § 7.0 data sanitization and disposal policy">
+        <div class="khead">
+          <span class="kid">KPI-18</span>
+          <h4>In-scope information assets disposed of</h4>
+        </div>
+        <p class="purpose">Track completion of information asset disposal against the planned workload.</p>
+        <p class="formula"><span>How it's measured</span>Count of in-scope assets disposed of during the period. The example target assumes 25 assets due for disposal.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>12</b></div>
+            <div><small>Current</small><b>20</b></div>
+            <div class="tgt"><small>Target</small><b>25</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-705 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-706">
+      <summary><span class="pcode">7-II-706</span><span class="pname">Incident Response and Management Policy</span><span class="pcount">5 KPIs</span></summary>
+      <div class="pids">KPI-19, KPI-20, KPI-20B, KPI-21, KPI-22</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-19 events assessed within sla check that reported events are assessed promptly and the disposition is recorded. (reported events logged and assessed within sla with a decision recorded ÷ all reported events) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-706 § 6.8 incident response and management policy">
+        <div class="khead">
+          <span class="kid">KPI-19</span>
+          <h4>Events assessed within SLA</h4>
+        </div>
+        <p class="purpose">Check that reported events are assessed promptly and the disposition is recorded.</p>
+        <p class="formula"><span>How it's measured</span>(Reported events logged and assessed within SLA with a decision recorded ÷ all reported events) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>75%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-706 § 6.8</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-20 incident response stages completed within sla check whether each incident response stage meets its applicable sla. (response stages completed within sla ÷ all response stages due in the reporting period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-706 § 6.8 incident response and management policy">
+        <div class="khead">
+          <span class="kid">KPI-20</span>
+          <h4>Incident response stages completed within SLA</h4>
+        </div>
+        <p class="purpose">Check whether each incident response stage meets its applicable SLA.</p>
+        <p class="formula"><span>How it's measured</span>(Response stages completed within SLA ÷ all response stages due in the reporting period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>70%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-706 § 6.8</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-20b incident notifications sent on time check whether required incident notifications reach recipients by their deadlines. (required notifications sent by their deadline ÷ all required notifications due in the reporting period) × 100. comply with cybersecurity regulations &amp; requirements prevent and detect cyber threats 7-ii-706 § 6.8 incident response and management policy">
+        <div class="khead">
+          <span class="kid">KPI-20B</span>
+          <h4>Incident notifications sent on time</h4>
+        </div>
+        <p class="purpose">Check whether required incident notifications reach recipients by their deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Required notifications sent by their deadline ÷ all required notifications due in the reporting period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>80%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-706 § 6.8</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-21 incidents with complete evidence records check that retained incident evidence is traceable through complete chain-of-custody records. (incidents with complete evidence and chain-of-custody records ÷ all incidents requiring evidence) × 100. comply with cybersecurity regulations &amp; requirements prevent and detect cyber threats 7-ii-706 § 6.8 incident response and management policy">
+        <div class="khead">
+          <span class="kid">KPI-21</span>
+          <h4>Incidents with complete evidence records</h4>
+        </div>
+        <p class="purpose">Check that retained incident evidence is traceable through complete chain-of-custody records.</p>
+        <p class="formula"><span>How it's measured</span>(Incidents with complete evidence and chain-of-custody records ÷ all incidents requiring evidence) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>70%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-706 § 6.8</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-22 closed incidents with documented lessons learned check that incident reviews produce documented lessons and accountable corrective actions. (closed incidents with a documented review and an owner and due date for every corrective action identified ÷ all closed incidents) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-706 § 6.8 incident response and management policy">
+        <div class="khead">
+          <span class="kid">KPI-22</span>
+          <h4>Closed incidents with documented lessons learned</h4>
+        </div>
+        <p class="purpose">Check that incident reviews produce documented lessons and accountable corrective actions.</p>
+        <p class="formula"><span>How it's measured</span>(Closed incidents with a documented review and an owner and due date for every corrective action identified ÷ all closed incidents) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-706 § 6.8</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-707">
+      <summary><span class="pcode">7-II-707</span><span class="pname">Data Classification Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-23</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-23 information assets with recorded owner, classification and cia assessment check that ownership and confidentiality, integrity and availability assessments support asset classification. (in-scope information assets with all three fields recorded ÷ all in-scope information assets) × 100. protect enppi&#x27;s information and technology assets governance and risk management 7-ii-707 § 11.0 data classification policy">
+        <div class="khead">
+          <span class="kid">KPI-23</span>
+          <h4>Information assets with recorded owner, classification and CIA assessment</h4>
+        </div>
+        <p class="purpose">Check that ownership and confidentiality, integrity and availability assessments support asset classification.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope information assets with all three fields recorded ÷ all in-scope information assets) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>50%</b></div>
+            <div><small>Current</small><b>75%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-707 § 11.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-708">
+      <summary><span class="pcode">7-II-708</span><span class="pname">Cybersecurity in Change Management Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-24</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-24 rag assessment coverage check that applicable changes receive a rag assessment to guide their cybersecurity review. (in-scope changes with a completed rag assessment ÷ all in-scope changes requiring a rag assessment) × 100. protect enppi&#x27;s information and technology assets governance and risk management 7-ii-708 § 7.0 cybersecurity in change management policy">
+        <div class="khead">
+          <span class="kid">KPI-24</span>
+          <h4>RAG assessment coverage</h4>
+        </div>
+        <p class="purpose">Check that applicable changes receive a RAG assessment to guide their cybersecurity review.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope changes with a completed RAG assessment ÷ all in-scope changes requiring a RAG assessment) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-708 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-711">
+      <summary><span class="pcode">7-II-711</span><span class="pname">Employee Off Boarding Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-25</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-25 users with overdue access identify offboarded users whose remaining access exceeds the revocation deadline. count of offboarded users with access past its required revocation date at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-711 § 7.0 employee off boarding policy">
+        <div class="khead">
+          <span class="kid">KPI-25</span>
+          <h4>Users with overdue access</h4>
+        </div>
+        <p class="purpose">Identify offboarded users whose remaining access exceeds the revocation deadline.</p>
+        <p class="formula"><span>How it's measured</span>Count of offboarded users with access past its required revocation date at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>12</b></div>
+            <div><small>Current</small><b>4</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-711 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-712">
+      <summary><span class="pcode">7-II-712</span><span class="pname">Internet Usage Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-26</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-26 violations toward internet acceptable usage policy track internet use violations to guide awareness and follow-up. count of confirmed policy violations during the reporting period. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-712 § 8.0 internet usage policy">
+        <div class="khead">
+          <span class="kid">KPI-26</span>
+          <h4>Violations toward internet acceptable usage policy</h4>
+        </div>
+        <p class="purpose">Track internet use violations to guide awareness and follow-up.</p>
+        <p class="formula"><span>How it's measured</span>Count of confirmed policy violations during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>10</b></div>
+            <div><small>Current</small><b>5</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-712 § 8.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-713">
+      <summary><span class="pcode">7-II-713</span><span class="pname">Social media Usage Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-27</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-27 violations toward social media acceptable usage policy track social media use violations to guide awareness and follow-up. count of confirmed policy violations during the reporting period. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-713 § 8.0 social media usage policy">
+        <div class="khead">
+          <span class="kid">KPI-27</span>
+          <h4>Violations toward social media acceptable usage policy</h4>
+        </div>
+        <p class="purpose">Track social media use violations to guide awareness and follow-up.</p>
+        <p class="formula"><span>How it's measured</span>Count of confirmed policy violations during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>5</b></div>
+            <div><small>Current</small><b>2</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-713 § 8.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-714">
+      <summary><span class="pcode">7-II-714</span><span class="pname">Backup and Restoration Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-28</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-28 planned recovery tests completed successfully check whether recovery testing demonstrates that systems and data can be restored. (planned recovery tests completed successfully ÷ all recovery tests planned for the period) × 100. support enppi&#x27;s business strategy prevent and detect cyber threats 7-ii-714 § 9.0 backup and restoration policy">
+        <div class="khead">
+          <span class="kid">KPI-28</span>
+          <h4>Planned recovery tests completed successfully</h4>
+        </div>
+        <p class="purpose">Check whether recovery testing demonstrates that systems and data can be restored.</p>
+        <p class="formula"><span>How it's measured</span>(Planned recovery tests completed successfully ÷ all recovery tests planned for the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Support ENPPI&#x27;s business strategy</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-714 § 9.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-715">
+      <summary><span class="pcode">7-II-715</span><span class="pname">Cybersecurity in Project Management Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-29</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-29 cybersecurity project coverage check that cybersecurity is involved in relevant projects so requirements are addressed during delivery. (in-scope projects with documented cybersecurity involvement ÷ all in-scope projects) × 100. support enppi&#x27;s business strategy governance and risk management 7-ii-715 § 7.0 cybersecurity in project management policy">
+        <div class="khead">
+          <span class="kid">KPI-29</span>
+          <h4>Cybersecurity project coverage</h4>
+        </div>
+        <p class="purpose">Check that cybersecurity is involved in relevant projects so requirements are addressed during delivery.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope projects with documented cybersecurity involvement ÷ all in-scope projects) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Support ENPPI&#x27;s business strategy</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-715 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-716">
+      <summary><span class="pcode">7-II-716</span><span class="pname">Cybersecurity in Human Resource Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-30</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-30 mandatory training completion by assigned personnel track completion of mandatory training across the assigned population. (assigned personnel who completed mandatory training ÷ all assigned personnel) × 100. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-716 § 7.0 cybersecurity in human resource policy">
+        <div class="khead">
+          <span class="kid">KPI-30</span>
+          <h4>Mandatory training completion by assigned personnel</h4>
+        </div>
+        <p class="purpose">Track completion of mandatory training across the assigned population.</p>
+        <p class="formula"><span>How it's measured</span>(Assigned personnel who completed mandatory training ÷ all assigned personnel) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-716 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-717">
+      <summary><span class="pcode">7-II-717</span><span class="pname">Cybersecurity Audit Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-31, KPI-32</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-31 planned audits completed on schedule check whether scheduled cybersecurity audits are completed on time. (planned audits completed by their scheduled date ÷ all planned audits due in the period) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-717 § 6.5 cybersecurity audit policy">
+        <div class="khead">
+          <span class="kid">KPI-31</span>
+          <h4>Planned audits completed on schedule</h4>
+        </div>
+        <p class="purpose">Check whether scheduled cybersecurity audits are completed on time.</p>
+        <p class="formula"><span>How it's measured</span>(Planned audits completed by their scheduled date ÷ all planned audits due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>75%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-717 § 6.5</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-32 corrective actions closed on time check whether corrective actions are closed by their committed deadlines. (corrective actions closed by their due date ÷ all corrective actions due in the period) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-717 § 6.5 cybersecurity audit policy">
+        <div class="khead">
+          <span class="kid">KPI-32</span>
+          <h4>Corrective actions closed on time</h4>
+        </div>
+        <p class="purpose">Check whether corrective actions are closed by their committed deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Corrective actions closed by their due date ÷ all corrective actions due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-717 § 6.5</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-718">
+      <summary><span class="pcode">7-II-718</span><span class="pname">Cybersecurity Awareness Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-33, KPI-34</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-33 mandatory training completed by the due date measure whether assigned personnel complete mandatory training by their deadlines. (assigned personnel who completed mandatory training by their due date ÷ all assigned personnel due in the period) × 100. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-718 § 6.7 cybersecurity awareness policy">
+        <div class="khead">
+          <span class="kid">KPI-33</span>
+          <h4>Mandatory training completed by the due date</h4>
+        </div>
+        <p class="purpose">Measure whether assigned personnel complete mandatory training by their deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Assigned personnel who completed mandatory training by their due date ÷ all assigned personnel due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>55%</b></div>
+            <div><small>Current</small><b>75%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-718 § 6.7</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-34 simulated phishing messages correctly reported measure whether personnel recognize and correctly report simulated phishing. (participants who correctly reported the simulated phishing message ÷ all participants tested) × 100. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-718 § 6.7 cybersecurity awareness policy">
+        <div class="khead">
+          <span class="kid">KPI-34</span>
+          <h4>Simulated phishing messages correctly reported</h4>
+        </div>
+        <p class="purpose">Measure whether personnel recognize and correctly report simulated phishing.</p>
+        <p class="formula"><span>How it's measured</span>(Participants who correctly reported the simulated phishing message ÷ all participants tested) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>25%</b></div>
+            <div><small>Current</small><b>50%</b></div>
+            <div class="tgt"><small>Target</small><b>70%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-718 § 6.7</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-719">
+      <summary><span class="pcode">7-II-719</span><span class="pname">Cybersecurity Risk Management Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-35, KPI-36</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-35 risk treatment actions completed on time check whether agreed cybersecurity risk treatments are implemented on time. (risk treatment actions completed by their due date ÷ all risk treatment actions due in the period) × 100. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-719 § 7.0 cybersecurity risk management policy">
+        <div class="khead">
+          <span class="kid">KPI-35</span>
+          <h4>Risk treatment actions completed on time</h4>
+        </div>
+        <p class="purpose">Check whether agreed cybersecurity risk treatments are implemented on time.</p>
+        <p class="formula"><span>How it's measured</span>(Risk treatment actions completed by their due date ÷ all risk treatment actions due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-719 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-36 risk reviews completed on time check that cybersecurity risks are reassessed by their review deadlines. (risk reviews completed by their due date ÷ all risk reviews due in the period) × 100. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-719 § 7.0 cybersecurity risk management policy">
+        <div class="khead">
+          <span class="kid">KPI-36</span>
+          <h4>Risk reviews completed on time</h4>
+        </div>
+        <p class="purpose">Check that cybersecurity risks are reassessed by their review deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Risk reviews completed by their due date ÷ all risk reviews due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-719 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-721">
+      <summary><span class="pcode">7-II-721</span><span class="pname">Identity and Access Management Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-37</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-37 overdue access actions identify delays in completing required access changes or removals. (overdue access actions ÷ all access actions due in the period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-721 § 7.0 identity and access management policy">
+        <div class="khead">
+          <span class="kid">KPI-37</span>
+          <h4>Overdue access actions</h4>
+        </div>
+        <p class="purpose">Identify delays in completing required access changes or removals.</p>
+        <p class="formula"><span>How it's measured</span>(Overdue access actions ÷ all access actions due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>15%</b></div>
+            <div><small>Current</small><b>6%</b></div>
+            <div class="tgt"><small>Target</small><b>0%</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-721 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-722">
+      <summary><span class="pcode">7-II-722</span><span class="pname">Network Security Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-38</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-38 network access violations track confirmed violations of network access controls. count of confirmed network access violations during the reporting period. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-722 § 7.0 network security policy">
+        <div class="khead">
+          <span class="kid">KPI-38</span>
+          <h4>Network access violations</h4>
+        </div>
+        <p class="purpose">Track confirmed violations of network access controls.</p>
+        <p class="formula"><span>How it's measured</span>Count of confirmed network access violations during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>10</b></div>
+            <div><small>Current</small><b>4</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-722 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-724">
+      <summary><span class="pcode">7-II-724</span><span class="pname">Patch Management Policy</span><span class="pcount">4 KPIs</span></summary>
+      <div class="pids">KPI-39, KPI-40, KPI-41, KPI-42</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-39 critical and high patches deployed within sla track delivery of critical and high security patches within their applicable slas. count of critical and high patch deployments completed within sla. the example target assumes 100 deployments due. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-724 § 8.0 patch management policy">
+        <div class="khead">
+          <span class="kid">KPI-39</span>
+          <h4>Critical and high patches deployed within SLA</h4>
+        </div>
+        <p class="purpose">Track delivery of critical and high security patches within their applicable SLAs.</p>
+        <p class="formula"><span>How it's measured</span>Count of critical and high patch deployments completed within SLA. The example target assumes 100 deployments due.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>70</b></div>
+            <div><small>Current</small><b>90</b></div>
+            <div class="tgt"><small>Target</small><b>100</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-724 § 8.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-40 patch deployment success rate measure how reliably attempted patch deployments complete successfully. (successful patch deployments ÷ all patch deployment attempts in the reporting period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-724 § 8.0 patch management policy">
+        <div class="khead">
+          <span class="kid">KPI-40</span>
+          <h4>Patch deployment success rate</h4>
+        </div>
+        <p class="purpose">Measure how reliably attempted patch deployments complete successfully.</p>
+        <p class="formula"><span>How it's measured</span>(Successful patch deployments ÷ all patch deployment attempts in the reporting period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>85%</b></div>
+            <div><small>Current</small><b>94%</b></div>
+            <div class="tgt"><small>Target</small><b>98%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-724 § 8.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-41 average time to patch measure how long systems remain exposed between patch availability and deployment. sum of calendar days from patch availability to deployment ÷ patch deployments completed in the period. check sla compliance by severity. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-724 § 8.0 patch management policy">
+        <div class="khead">
+          <span class="kid">KPI-41</span>
+          <h4>Average time to patch</h4>
+        </div>
+        <p class="purpose">Measure how long systems remain exposed between patch availability and deployment.</p>
+        <p class="formula"><span>How it's measured</span>Sum of calendar days from patch availability to deployment ÷ patch deployments completed in the period. Check SLA compliance by severity.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>30 days</b></div>
+            <div><small>Current</small><b>21 days</b></div>
+            <div class="tgt"><small>Target</small><b>14 days</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-724 § 8.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-42 overdue security patches track patch deployments that remain open after their applicable sla. count of security patch deployments past the applicable sla at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-724 § 8.0 patch management policy">
+        <div class="khead">
+          <span class="kid">KPI-42</span>
+          <h4>Overdue security patches</h4>
+        </div>
+        <p class="purpose">Track patch deployments that remain open after their applicable SLA.</p>
+        <p class="formula"><span>How it's measured</span>Count of security patch deployments past the applicable SLA at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>30</b></div>
+            <div><small>Current</small><b>12</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-724 § 8.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-725">
+      <summary><span class="pcode">7-II-725</span><span class="pname">Vulnerability Management Policy</span><span class="pcount">5 KPIs</span></summary>
+      <div class="pids">KPI-43, KPI-44, KPI-45, KPI-46, KPI-47</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-43 identified vulnerabilities track vulnerability discovery volume to plan triage and remediation capacity. count of vulnerabilities identified in the reporting period. target is an illustrative planning volume for a consistent scan scope. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-725 § 7.0 vulnerability management policy">
+        <div class="khead">
+          <span class="kid">KPI-43</span>
+          <h4>Identified vulnerabilities</h4>
+        </div>
+        <p class="purpose">Track vulnerability discovery volume to plan triage and remediation capacity.</p>
+        <p class="formula"><span>How it's measured</span>Count of vulnerabilities identified in the reporting period. Target is an illustrative planning volume for a consistent scan scope.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>130</b></div>
+            <div><small>Current</small><b>115</b></div>
+            <div class="tgt"><small>Target</small><b>120</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-725 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-44 average vulnerability remediation time measure elapsed time from vulnerability identification to verified remediation. sum of calendar days from vulnerability identification to verified remediation ÷ vulnerabilities verified as remediated in the period. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-725 § 7.0 vulnerability management policy">
+        <div class="khead">
+          <span class="kid">KPI-44</span>
+          <h4>Average vulnerability remediation time</h4>
+        </div>
+        <p class="purpose">Measure elapsed time from vulnerability identification to verified remediation.</p>
+        <p class="formula"><span>How it's measured</span>Sum of calendar days from vulnerability identification to verified remediation ÷ vulnerabilities verified as remediated in the period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>40 days</b></div>
+            <div><small>Current</small><b>28 days</b></div>
+            <div class="tgt"><small>Target</small><b>20 days</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-725 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-45 remediated vulnerabilities track remediation throughput using verified vulnerability closures. count of vulnerabilities verified as remediated during the period. the example target assumes a 95-item remediation plan. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-725 § 7.0 vulnerability management policy">
+        <div class="khead">
+          <span class="kid">KPI-45</span>
+          <h4>Remediated vulnerabilities</h4>
+        </div>
+        <p class="purpose">Track remediation throughput using verified vulnerability closures.</p>
+        <p class="formula"><span>How it's measured</span>Count of vulnerabilities verified as remediated during the period. The example target assumes a 95-item remediation plan.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60</b></div>
+            <div><small>Current</small><b>72</b></div>
+            <div class="tgt"><small>Target</small><b>95</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-725 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-46 vulnerability reduction measure whether the open vulnerability backlog is shrinking over the reporting period. [(opening backlog − closing backlog) ÷ opening backlog] × 100, using a consistent in-scope asset population. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-725 § 7.0 vulnerability management policy">
+        <div class="khead">
+          <span class="kid">KPI-46</span>
+          <h4>Vulnerability reduction</h4>
+        </div>
+        <p class="purpose">Measure whether the open vulnerability backlog is shrinking over the reporting period.</p>
+        <p class="formula"><span>How it's measured</span>[(Opening backlog − closing backlog) ÷ opening backlog] × 100, using a consistent in-scope asset population.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>10%</b></div>
+            <div><small>Current</small><b>17%</b></div>
+            <div class="tgt"><small>Target</small><b>25%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-725 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-47 overdue vulnerabilities track vulnerabilities that remain open past their applicable remediation sla. count of vulnerabilities past their applicable remediation sla at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-725 § 7.0 vulnerability management policy">
+        <div class="khead">
+          <span class="kid">KPI-47</span>
+          <h4>Overdue vulnerabilities</h4>
+        </div>
+        <p class="purpose">Track vulnerabilities that remain open past their applicable remediation SLA.</p>
+        <p class="formula"><span>How it's measured</span>Count of vulnerabilities past their applicable remediation SLA at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>35</b></div>
+            <div><small>Current</small><b>15</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-725 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-726">
+      <summary><span class="pcode">7-II-726</span><span class="pname">Penetration Testing Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-48, KPI-49</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-48 penetration test findings remediated and verified within sla check whether penetration test findings are fixed and verified within their approved slas. (penetration test findings remediated and verified within sla ÷ all penetration test findings due in the period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-726 § 7.0 penetration testing policy">
+        <div class="khead">
+          <span class="kid">KPI-48</span>
+          <h4>Penetration test findings remediated and verified within SLA</h4>
+        </div>
+        <p class="purpose">Check whether penetration test findings are fixed and verified within their approved SLAs.</p>
+        <p class="formula"><span>How it's measured</span>(Penetration test findings remediated and verified within SLA ÷ all penetration test findings due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-726 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-49 outstanding critical and high penetration test findings show the remaining exposure from open critical and high penetration test findings. count of critical and high penetration test findings still open at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-726 § 7.0 penetration testing policy">
+        <div class="khead">
+          <span class="kid">KPI-49</span>
+          <h4>Outstanding critical and high penetration test findings</h4>
+        </div>
+        <p class="purpose">Show the remaining exposure from open critical and high penetration test findings.</p>
+        <p class="formula"><span>How it's measured</span>Count of critical and high penetration test findings still open at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>10</b></div>
+            <div><small>Current</small><b>4</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-726 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-727">
+      <summary><span class="pcode">7-II-727</span><span class="pname">Cybersecurity Event Log Monitoring and Management Procedure</span><span class="pcount">3 KPIs</span></summary>
+      <div class="pids">KPI-50, KPI-51, KPI-52</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-50 critical log sources forwarding on schedule identify critical logging gaps that reduce visibility into security events. (required critical log sources forwarding within the expected interval ÷ all required critical log sources) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-727 § 7.0 cybersecurity event log monitoring and management procedure">
+        <div class="khead">
+          <span class="kid">KPI-50</span>
+          <h4>Critical log sources forwarding on schedule</h4>
+        </div>
+        <p class="purpose">Identify critical logging gaps that reduce visibility into security events.</p>
+        <p class="formula"><span>How it's measured</span>(Required critical log sources forwarding within the expected interval ÷ all required critical log sources) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>75%</b></div>
+            <div><small>Current</small><b>92%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-727 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-51 in-scope endpoints reporting to edr on schedule identify in-scope endpoints missing from timely edr monitoring. (in-scope endpoints reporting to edr within the expected interval ÷ all in-scope endpoints) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-727 § 7.0 cybersecurity event log monitoring and management procedure">
+        <div class="khead">
+          <span class="kid">KPI-51</span>
+          <h4>In-scope endpoints reporting to EDR on schedule</h4>
+        </div>
+        <p class="purpose">Identify in-scope endpoints missing from timely EDR monitoring.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope endpoints reporting to EDR within the expected interval ÷ all in-scope endpoints) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>80%</b></div>
+            <div><small>Current</small><b>94%</b></div>
+            <div class="tgt"><small>Target</small><b>98%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-727 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-52 priority alerts escalated within sla check whether priority alerts reach the appropriate response team within the sla. (priority alerts escalated within sla ÷ all priority alerts requiring escalation) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-727 § 7.0 cybersecurity event log monitoring and management procedure">
+        <div class="khead">
+          <span class="kid">KPI-52</span>
+          <h4>Priority alerts escalated within SLA</h4>
+        </div>
+        <p class="purpose">Check whether priority alerts reach the appropriate response team within the SLA.</p>
+        <p class="formula"><span>How it's measured</span>(Priority alerts escalated within SLA ÷ all priority alerts requiring escalation) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>75%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-727 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-730">
+      <summary><span class="pcode">7-II-730</span><span class="pname">Third-Party Cybersecurity Procedure</span><span class="pcount">3 KPIs</span></summary>
+      <div class="pids">KPI-53, KPI-54, KPI-55</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-53 third-party engagements reviewed before contract signature check that supplier risks and cybersecurity requirements are reviewed before contract signature. (in-scope engagements reviewed before signature ÷ all in-scope engagements signed in the period) × 100. support enppi&#x27;s business strategy governance and risk management 7-ii-730 § 6.5 third-party cybersecurity procedure">
+        <div class="khead">
+          <span class="kid">KPI-53</span>
+          <h4>Third-party engagements reviewed before contract signature</h4>
+        </div>
+        <p class="purpose">Check that supplier risks and cybersecurity requirements are reviewed before contract signature.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope engagements reviewed before signature ÷ all in-scope engagements signed in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>55%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Support ENPPI&#x27;s business strategy</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-730 § 6.5</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-54 scheduled third-party cybersecurity reviews completed on time check whether scheduled reviews of third-party cybersecurity controls occur on time. (scheduled third-party reviews completed by the due date ÷ all reviews due in the period) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-730 § 6.5 third-party cybersecurity procedure">
+        <div class="khead">
+          <span class="kid">KPI-54</span>
+          <h4>Scheduled third-party cybersecurity reviews completed on time</h4>
+        </div>
+        <p class="purpose">Check whether scheduled reviews of third-party cybersecurity controls occur on time.</p>
+        <p class="formula"><span>How it's measured</span>(Scheduled third-party reviews completed by the due date ÷ all reviews due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>85%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-730 § 6.5</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-55 third-party corrective actions closed on time check whether third-party cybersecurity issues are addressed within agreed deadlines. (third-party corrective actions closed by the due date ÷ all third-party corrective actions due in the period) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-730 § 6.5 third-party cybersecurity procedure">
+        <div class="khead">
+          <span class="kid">KPI-55</span>
+          <h4>Third-party corrective actions closed on time</h4>
+        </div>
+        <p class="purpose">Check whether third-party cybersecurity issues are addressed within agreed deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Third-party corrective actions closed by the due date ÷ all third-party corrective actions due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>60%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-730 § 6.5</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-732">
+      <summary><span class="pcode">7-II-732</span><span class="pname">Secure Coding Standard Controls Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-56</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-56 production releases with unresolved high or critical findings track production releases that expose systems to unresolved high or critical findings. count of production releases with unresolved high or critical security findings at release during the reporting period. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-732 § 7.0 secure coding standard controls policy">
+        <div class="khead">
+          <span class="kid">KPI-56</span>
+          <h4>Production releases with unresolved high or critical findings</h4>
+        </div>
+        <p class="purpose">Track production releases that expose systems to unresolved high or critical findings.</p>
+        <p class="formula"><span>How it's measured</span>Count of production releases with unresolved high or critical security findings at release during the reporting period.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>5</b></div>
+            <div><small>Current</small><b>2</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-732 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-733">
+      <summary><span class="pcode">7-II-733</span><span class="pname">Cryptography Policy</span><span class="pcount">3 KPIs</span></summary>
+      <div class="pids">KPI-57, KPI-58, KPI-59</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-57 critical systems meeting encryption requirements at rest and in transit verify critical systems meet approved encryption requirements for stored and transmitted data. (in-scope critical systems meeting both approved encryption requirements ÷ all in-scope critical systems) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-733 § 7.0 cryptography policy">
+        <div class="khead">
+          <span class="kid">KPI-57</span>
+          <h4>Critical systems meeting encryption requirements at rest and in transit</h4>
+        </div>
+        <p class="purpose">Verify critical systems meet approved encryption requirements for stored and transmitted data.</p>
+        <p class="formula"><span>How it's measured</span>(In-scope critical systems meeting both approved encryption requirements ÷ all in-scope critical systems) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>88%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-733 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-58 production certificates renewed or retired before expiry check certificate lifecycle management to reduce expiry-related outages and security issues. (production certificates renewed or retired before expiry ÷ all production certificates due in the period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-733 § 7.0 cryptography policy">
+        <div class="khead">
+          <span class="kid">KPI-58</span>
+          <h4>Production certificates renewed or retired before expiry</h4>
+        </div>
+        <p class="purpose">Check certificate lifecycle management to reduce expiry-related outages and security issues.</p>
+        <p class="formula"><span>How it's measured</span>(Production certificates renewed or retired before expiry ÷ all production certificates due in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>75%</b></div>
+            <div><small>Current</small><b>95%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-733 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-59 keys rotated or retired on time check that cryptographic keys are rotated or retired by their deadlines. (keys rotated or retired by their due date ÷ all keys due for rotation or retirement in the period) × 100. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-733 § 7.0 cryptography policy">
+        <div class="khead">
+          <span class="kid">KPI-59</span>
+          <h4>Keys rotated or retired on time</h4>
+        </div>
+        <p class="purpose">Check that cryptographic keys are rotated or retired by their deadlines.</p>
+        <p class="formula"><span>How it's measured</span>(Keys rotated or retired by their due date ÷ all keys due for rotation or retirement in the period) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>70%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-733 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-734">
+      <summary><span class="pcode">7-II-734</span><span class="pname">Bring Your Own Device Policy</span><span class="pcount">1 KPI</span></summary>
+      <div class="pids">KPI-60</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-60 reported byod incidents measure the share of reported security incidents involving personally owned devices. (reported byod incidents ÷ all reported cybersecurity incidents in the same period) × 100. proposed denominator. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-734 § 8.0 bring your own device policy">
+        <div class="khead">
+          <span class="kid">KPI-60</span>
+          <h4>Reported BYOD incidents</h4>
+        </div>
+        <p class="purpose">Measure the share of reported security incidents involving personally owned devices.</p>
+        <p class="formula"><span>How it's measured</span>(Reported BYOD incidents ÷ all reported cybersecurity incidents in the same period) × 100. Proposed denominator.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>12%</b></div>
+            <div><small>Current</small><b>8%</b></div>
+            <div class="tgt"><small>Target</small><b>≤5%</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-734 § 8.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-735">
+      <summary><span class="pcode">7-II-735</span><span class="pname">Application Security Standard Policy</span><span class="pcount">2 KPIs</span></summary>
+      <div class="pids">KPI-61, KPI-62</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-61 overdue high or critical application security findings track overdue high or critical application security findings for remediation follow-up. count of high or critical application security findings past their remediation due date at period end. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-735 § 7.0 application security standard policy">
+        <div class="khead">
+          <span class="kid">KPI-61</span>
+          <h4>Overdue high or critical application security findings</h4>
+        </div>
+        <p class="purpose">Track overdue high or critical application security findings for remediation follow-up.</p>
+        <p class="formula"><span>How it's measured</span>Count of high or critical application security findings past their remediation due date at period end.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>15</b></div>
+            <div><small>Current</small><b>6</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-735 § 7.0</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-62 production applications with overdue unsupported or vulnerable components identify production applications whose unsupported or vulnerable components are overdue for treatment. count of distinct production applications with unsupported or vulnerable components past their treatment due date. protect enppi&#x27;s information and technology assets prevent and detect cyber threats 7-ii-735 § 7.0 application security standard policy">
+        <div class="khead">
+          <span class="kid">KPI-62</span>
+          <h4>Production applications with overdue unsupported or vulnerable components</h4>
+        </div>
+        <p class="purpose">Identify production applications whose unsupported or vulnerable components are overdue for treatment.</p>
+        <p class="formula"><span>How it's measured</span>Count of distinct production applications with unsupported or vulnerable components past their treatment due date.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>12</b></div>
+            <div><small>Current</small><b>5</b></div>
+            <div class="tgt"><small>Target</small><b>0</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Protect ENPPI&#x27;s information and technology assets</span><span class="tag">Prevent and detect cyber threats</span><span class="tag src">7-II-735 § 7.0</span></div>
+        </div>
+      </article></div>
+    </details>
+    <details class="pol" data-code="7-II-742">
+      <summary><span class="pcode">7-II-742</span><span class="pname">Artificial Intelligence Governance Policy</span><span class="pcount">7 KPIs</span></summary>
+      <div class="pids">KPI-63, KPI-64, KPI-65, KPI-66, KPI-67, KPI-68, KPI-69</div>
+      <div class="kgrid">
+      <article class="kpi" data-search="kpi-63 ai systems registered in the ai register check whether known in-scope ai systems are recorded for oversight. (registered ai systems ÷ all known in-scope ai systems) × 100. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-63</span>
+          <h4>AI systems registered in the AI Register</h4>
+        </div>
+        <p class="purpose">Check whether known in-scope AI systems are recorded for oversight.</p>
+        <p class="formula"><span>How it's measured</span>(Registered AI systems ÷ all known in-scope AI systems) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>50%</b></div>
+            <div><small>Current</small><b>75%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-64 ai impact assessments completed before deployment check that ai impacts are assessed before in-scope deployments go live. (ai deployments with an impact assessment completed before deployment ÷ all in-scope deployments) × 100. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-64</span>
+          <h4>AI impact assessments completed before deployment</h4>
+        </div>
+        <p class="purpose">Check that AI impacts are assessed before in-scope deployments go live.</p>
+        <p class="formula"><span>How it's measured</span>(AI deployments with an impact assessment completed before deployment ÷ all in-scope deployments) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>55%</b></div>
+            <div><small>Current</small><b>80%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-65 critical ai systems with valid safety cases check whether critical ai systems have current safety evidence in the form of a valid safety case. (critical ai systems with a valid safety case ÷ all critical ai systems) × 100. comply with cybersecurity regulations &amp; requirements compliance and assurance 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-65</span>
+          <h4>Critical AI systems with valid safety cases</h4>
+        </div>
+        <p class="purpose">Check whether critical AI systems have current safety evidence in the form of a valid safety case.</p>
+        <p class="formula"><span>How it's measured</span>(Critical AI systems with a valid safety case ÷ all critical AI systems) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>50%</b></div>
+            <div><small>Current</small><b>75%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Compliance and Assurance</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-66 staff ai awareness training completion track staff completion of ai awareness training to support responsible ai use. (staff completing ai awareness training ÷ all staff) × 100. the policy target applies annually. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-66</span>
+          <h4>Staff AI awareness training completion</h4>
+        </div>
+        <p class="purpose">Track staff completion of AI awareness training to support responsible AI use.</p>
+        <p class="formula"><span>How it's measured</span>(Staff completing AI awareness training ÷ all staff) × 100. The policy target applies annually.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>45%</b></div>
+            <div><small>Current</small><b>75%</b></div>
+            <div class="tgt"><small>Target</small><b>≥95%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-67 ai vendor assessments completed track cybersecurity assessment coverage for critical ai vendors. (critical ai vendors assessed ÷ all critical ai vendors) × 100. the policy target applies annually. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-67</span>
+          <h4>AI vendor assessments completed</h4>
+        </div>
+        <p class="purpose">Track cybersecurity assessment coverage for critical AI vendors.</p>
+        <p class="formula"><span>How it's measured</span>(Critical AI vendors assessed ÷ all critical AI vendors) × 100. The policy target applies annually.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>40%</b></div>
+            <div><small>Current</small><b>65%</b></div>
+            <div class="tgt"><small>Target</small><b>80%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-68 unauthorized ai tool usage incidents track unauthorized ai tool use to identify where acceptable-use guidance needs reinforcement. (confirmed unauthorized ai tool usage incidents in the month ÷ in-scope staff for the month) × 100. proposed denominator. the target shows the upper bound of the policy’s 1–2% range. promote responsible cybersecurity behavior and best practices cybersecurity training &amp; awareness program 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-68</span>
+          <h4>Unauthorized AI tool usage incidents</h4>
+        </div>
+        <p class="purpose">Track unauthorized AI tool use to identify where acceptable-use guidance needs reinforcement.</p>
+        <p class="formula"><span>How it's measured</span>(Confirmed unauthorized AI tool usage incidents in the month ÷ in-scope staff for the month) × 100. Proposed denominator. The target shows the upper bound of the policy’s 1–2% range.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>5%</b></div>
+            <div><small>Current</small><b>3%</b></div>
+            <div class="tgt"><small>Target</small><b>≤2%</b></div>
+            <div class="dir">↓ lower is better</div>
+          </div>
+          <div class="tags"><span class="tag">Promote responsible cybersecurity behavior and best practices</span><span class="tag">Cybersecurity training &amp; Awareness program</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article>
+      <article class="kpi" data-search="kpi-69 ai policy exceptions tracked check that identified ai policy exceptions are recorded and available for oversight. (ai policy exceptions recorded in the register ÷ all identified ai policy exceptions) × 100. comply with cybersecurity regulations &amp; requirements governance and risk management 7-ii-742 § 6.12 artificial intelligence governance policy">
+        <div class="khead">
+          <span class="kid">KPI-69</span>
+          <h4>AI policy exceptions tracked</h4>
+        </div>
+        <p class="purpose">Check that identified AI policy exceptions are recorded and available for oversight.</p>
+        <p class="formula"><span>How it's measured</span>(AI policy exceptions recorded in the register ÷ all identified AI policy exceptions) × 100.</p>
+        <div class="kfoot">
+          <div class="vals">
+            <div><small>Baseline</small><b>65%</b></div>
+            <div><small>Current</small><b>90%</b></div>
+            <div class="tgt"><small>Target</small><b>100%</b></div>
+            <div class="dir">↑ higher is better</div>
+          </div>
+          <div class="tags"><span class="tag">Comply with Cybersecurity regulations &amp; requirements</span><span class="tag">Governance and risk management</span><span class="tag src">7-II-742 § 6.12</span></div>
+        </div>
+      </article></div>
+    </details>
+  <p class="empty" id="empty">No KPI matches that search.</p>
+</section>
+
+<section id="open">
+  <h2>Open items before the register is complete</h2>
+  <p class="lede">Points from reviewing Rev. 2 that may need a decision or an update.</p>
+  <div class="issues">
+    <div class="issue"><h3>1. Data source, owner, frequency and timeframe are missing</h3>
+      <p>All 59 new KPIs have these four columns empty. Each KPI needs a named owner (e.g. GRC Unit Lead, IR-BC-SA Unit Lead, Awareness Lead), a reporting frequency and the year it applies to, as the Rev. 1 KPIs have.</p>
+      <div class="ids">KPI-12 → KPI-69 (incl. KPI-20B)</div></div>
+    <div class="issue"><h3>2. Some targets are placeholders</h3>
+      <p>For these count-based KPIs, the formula itself says the target is an example or a planning assumption. Confirm the real volumes, or express them as percentages so they compare across periods.</p>
+      <div class="ids">KPI-18 (In-scope information assets disposed of), KPI-39 (Critical and high patches deployed within SLA), KPI-43 (Identified vulnerabilities), KPI-45 (Remediated vulnerabilities)</div></div>
+    <div class="issue"><h3>3. KPI-43 is already past its target</h3>
+      <p>Identified vulnerabilities: baseline 130, target 120, current 115. Because the target is an illustrative planning volume, check whether a lower count is really the goal for this KPI.</p></div>
+    <div class="issue"><h3>4. KPI-20B breaks the numbering</h3>
+      <p>KPI-20B was inserted between KPI-20 and KPI-21. Keep it if IDs must stay stable, or renumber before the register is issued.</p></div>
+    <div class="issue"><h3>5. Possible overlaps with Rev. 1 KPIs</h3>
+      <p>Some new KPIs measure close to what an existing KPI already covers. They may all be intended, but it's worth confirming that each has a distinct definition:</p>
+      <div class="scrollx" style="margin-top:10px"><table class="mini">
+        <thead><tr><th>Area</th><th>KPIs</th><th>Note</th></tr></thead>
+        <tbody><tr><td><b>Awareness / mandatory training completion</b></td><td style="white-space:nowrap">KPI-03, KPI-30, KPI-33, KPI-66</td><td>Several KPIs track training completion. Confirm each one measures a different population or deadline so the same data isn&#x27;t reported twice.</td></tr><tr><td><b>Phishing simulation</b></td><td style="white-space:nowrap">KPI-04, KPI-34</td><td>KPI-04 tracks click-through, KPI-34 tracks correct reporting of the same simulations. Both are useful, but they should use the same campaign data and frequency.</td></tr><tr><td><b>Asset inventory and ownership</b></td><td style="white-space:nowrap">KPI-07, KPI-14, KPI-15, KPI-23</td><td>Rev. 1&#x27;s inventory-completeness KPI now sits beside three asset-record KPIs from the Asset Management and Data Classification policies.</td></tr><tr><td><b>Vulnerability remediation</b></td><td style="white-space:nowrap">KPI-09, KPI-44, KPI-45, KPI-47</td><td>Rev. 1&#x27;s remediation-rate KPI overlaps with the new remediation time, volume and overdue KPIs from the Vulnerability Management policy.</td></tr><tr><td><b>Overdue / revoked access</b></td><td style="white-space:nowrap">KPI-17, KPI-25, KPI-37</td><td>Remote access, off-boarding and IAM each have an overdue-access KPI. Check that the definitions don&#x27;t double-count the same accounts.</td></tr></tbody>
+      </table></div></div>
+    <div class="issue"><h3>6. Rev. 1 KPIs have no source reference</h3>
+      <p>KPI-01 to KPI-11 have an empty <i>Source document / section</i> column. They could be linked to the Information Security Strategy and Roadmap (7-II-710) or another source so the column is complete.</p></div>
+    <div class="issue"><h3>7. Typo in the Revision History header</h3>
+      <p>The column header reads “Reviewd By”; it should be “Reviewed By”.</p></div>
+  </div>
+</section>
+
+<section id="unlinked">
+  <h2>Policy documents with no KPI yet</h2>
+  <p class="lede">These documents are in the ENPPI Policies folder but no KPI in Rev. 2 points to them. Some are frameworks, plans or context documents that may not need their own KPIs.</p>
+  <ul class="unlinked"><li><span class="pcode">7-II-001</span> Information Security Management System Policy</li><li><span class="pcode">7-II-700</span> Computing Equipment Acceptable Use Policy</li><li><span class="pcode">7-II-709</span> Document Protection Policy</li><li><span class="pcode">7-II-710</span> Information Security Strategy and Roadmap</li><li><span class="pcode">7-II-723</span> Information System and Information Processing Facilities Protection Policy</li><li><span class="pcode">7-II-728</span> Web Application Protection Policy</li><li><span class="pcode">7-II-729</span> Cybersecurity Business Continuity Procedure</li><li><span class="pcode">7-II-731</span> Secure Systems Development Life Cycle Policy</li><li><span class="pcode">7-II-736</span> Clean disk policy</li><li><span class="pcode">7-II-737</span> Cybersecurity Incident Response Plan / List</li><li><span class="pcode">7-II-738</span> Information Security Management System Framework</li><li><span class="pcode">7-II-739</span> Removable Media Security</li><li><span class="pcode">7-II-740</span> Enppi Context</li><li><span class="pcode">7-II-741</span> Cybersecurity Risk Management Framework</li><li><span class="pcode">7-II-743</span> Cybersecurity Privacy Policy</li></ul>
+</section>
+
+<section id="rev1">
+  <h2>Rev. 1 KPIs (carried over)</h2>
+  <p class="lede">The original 11 KPIs, for reference.</p>
+  <div class="scrollx"><table>
+    <thead><tr><th>ID</th><th>KPI</th><th>Initiative</th><th class="num">Baseline</th><th class="num">Current</th><th class="num">Target</th><th>Owner</th><th>Frequency</th><th>Timeframe</th></tr></thead>
+    <tbody><tr><td class="kidc">KPI-01</td><td>Cybersecurity staffing fulfillment</td><td>Build cybersecurity workforce capabilities</td><td class="num">50%</td><td class="num">60%</td><td class="num">90%</td><td>CSDM</td><td>Quarterly</td><td>Year 1</td></tr><tr><td class="kidc">KPI-02</td><td>Cybersecurity team certification coverage</td><td>Build cybersecurity workforce capabilities</td><td class="num">20%</td><td class="num">43%</td><td class="num">70%</td><td>CSDM</td><td>Semi-annual</td><td>Year 1-2</td></tr><tr><td class="kidc">KPI-03</td><td>Awareness training completion</td><td>Cybersecurity training &amp; Awareness program</td><td class="num">40%</td><td class="num">75%</td><td class="num">95%</td><td>Cybersecurity Awareness Lead</td><td>Quarterly</td><td>Year 1-3</td></tr><tr><td class="kidc">KPI-04</td><td>Phishing simulation click-through rate</td><td>Cybersecurity training &amp; Awareness program</td><td class="num">25%</td><td class="num">12%</td><td class="num"><5%</td><td>Cybersecurity Awareness Lead</td><td>Quarterly</td><td>Year 1-3</td></tr><tr><td class="kidc">KPI-05</td><td>ISMS implementation progress</td><td>Governance and risk management</td><td class="num">10%</td><td class="num">90%</td><td class="num">100%</td><td>CSDM</td><td>Quarterly</td><td>Year 1</td></tr><tr><td class="kidc">KPI-06</td><td>Risk assessment coverage</td><td>Governance and risk management</td><td class="num">0%</td><td class="num">65%</td><td class="num">100%</td><td>GRC Unit Lead</td><td>Semi-annual</td><td>Year 1-2</td></tr><tr><td class="kidc">KPI-07</td><td>Asset inventory completeness</td><td>Prevent and detect cyber threats</td><td class="num">30%</td><td class="num">80%</td><td class="num">100%</td><td>IR-BC-SA Unit Lead</td><td>Quarterly</td><td>Year 1</td></tr><tr><td class="kidc">KPI-08</td><td>Mean time to detect (MTTD)</td><td>Prevent and detect cyber threats</td><td class="num">48 hrs</td><td class="num">16 hrs</td><td class="num"><8 hrs</td><td>IR-BC-SA Unit Lead</td><td>Monthly</td><td>Year 2</td></tr><tr><td class="kidc">KPI-09</td><td>Critical and high vulnerabilities remediated within SLA</td><td>Prevent and detect cyber threats</td><td class="num">40%</td><td class="num">75%</td><td class="num">95%</td><td>IR-BC-SA Unit Lead</td><td>Monthly</td><td>Year 2</td></tr><tr><td class="kidc">KPI-10</td><td>Control compliance rate</td><td>Compliance and Assurance</td><td class="num">35%</td><td class="num">70%</td><td class="num">90%</td><td>GRC Unit Lead</td><td>Semi-annual</td><td>Year 2-3</td></tr><tr><td class="kidc">KPI-11</td><td>Audit findings closed on time</td><td>Compliance and Assurance</td><td class="num">50%</td><td class="num">75%</td><td class="num">95%</td><td>GRC Unit Lead</td><td>Quarterly</td><td>Year 2-3</td></tr></tbody>
+  </table></div>
+</section>
+
+</div></main>
+<footer><div class="wrap">Generated 9 Dec 2026 from <i>D:\ENPPI\KPI\Cybersecurity_KPI_Register.xlsx</i>. The new KPIs are the rows linked to a policy section in the <i>Source document / section</i> column (KPI-12 → KPI-69). Baseline, current and target values are the register's estimates.</div></footer>
+<div id="tip" role="tooltip"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function show(e,el){
+    var p=el.getAttribute('data-tip').split('|');
+    tip.innerHTML='<b>'+p[0]+'</b><br>'+p[1]+': <b>'+p[2]+'</b> KPI'+(p[2]==='1'?'':'s');
+    tip.style.opacity=1; move(e);
+  }
+  function move(e){
+    var x=e.clientX+14,y=e.clientY+14,w=tip.offsetWidth,h=tip.offsetHeight;
+    if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+h>innerHeight-8)y=e.clientY-h-14;
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+  document.querySelectorAll('.seg').forEach(function(s){
+    s.addEventListener('mouseenter',function(e){show(e,s)});
+    s.addEventListener('mousemove',move);
+    s.addEventListener('mouseleave',function(){tip.style.opacity=0});
+  });
+  // search
+  var q=document.getElementById('q'),pols=[].slice.call(document.querySelectorAll('details.pol')),cnt=document.getElementById('cnt'),empty=document.getElementById('empty');
+  var total=document.querySelectorAll('details.pol .kpi').length;
+  function run(){
+    var v=q.value.trim().toLowerCase(),shown=0;
+    pols.forEach(function(d){
+      var n=0;
+      d.querySelectorAll('.kpi').forEach(function(k){var ok=!v||k.getAttribute('data-search').indexOf(v)>-1;k.style.display=ok?'':'none';if(ok)n++;});
+      d.style.display=n?'':'none'; if(v&&n)d.open=true; shown+=n;
+    });
+    cnt.textContent=v?(shown+' of '+total+' KPIs match'):(total+' KPIs in '+pols.length+' policy documents');
+    empty.style.display=shown?'none':'block';
+  }
+  q.addEventListener('input',run); run();
+  document.getElementById('expand').onclick=function(){pols.forEach(function(d){if(d.style.display!=='none')d.open=true})};
+  document.getElementById('collapse').onclick=function(){pols.forEach(function(d){d.open=false})};
+  var memo=[];
+  addEventListener('beforeprint',function(){memo=pols.map(function(d){return d.open});pols.forEach(function(d){d.open=true});document.querySelectorAll('.tview').forEach(function(d){d.open=true})});
+  addEventListener('afterprint',function(){pols.forEach(function(d,i){d.open=memo[i]})});
+})();
+</script>
+</body>
+</html>
